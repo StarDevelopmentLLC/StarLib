@@ -1,5 +1,6 @@
 package com.stardevllc.starlib.collections.listmap;
 
+import com.stardevllc.starlib.tuple.pair.ImmutablePair;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -104,6 +105,40 @@ public class LinkedListMap<K, V> implements ListMap<K, V> {
             for (V v : entry.getValue()) {
                 consumer.accept(entry.getKey(), v);
             }
+        }
+    }
+    
+    @Override
+    public Set<Map.Entry<K, List<V>>> entrySet() {
+        return new EntrySet();
+    }
+    
+    private class EntryItr implements Iterator<Map.Entry<K, List<V>>> {
+        
+        private final Iterator<Map.Entry<K, LinkedList<V>>> backingIterator = backingMap.entrySet().iterator();
+        
+        @Override
+        public boolean hasNext() {
+            return backingIterator.hasNext();
+        }
+        
+        @Override
+        public Map.Entry<K, List<V>> next() {
+            Map.Entry<K, LinkedList<V>> entry = backingIterator.next();
+            return ImmutablePair.of(entry.getKey(), entry.getValue());
+        }
+    }
+    
+    private class EntrySet extends AbstractSet<Map.Entry<K, List<V>>> {
+        
+        @Override
+        public Iterator<Map.Entry<K, List<V>>> iterator() {
+            return new EntryItr();
+        }
+        
+        @Override
+        public int size() {
+            return LinkedListMap.this.size();
         }
     }
     

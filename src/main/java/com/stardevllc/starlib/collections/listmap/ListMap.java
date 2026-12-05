@@ -39,6 +39,8 @@ public interface ListMap<K, V> {
     
     @NotNull Collection<V> values();
     
+    Set<Map.Entry<K, List<V>>> entrySet();
+    
     boolean equals(Object o);
     
     int hashCode();
