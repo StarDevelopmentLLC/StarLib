@@ -25,6 +25,8 @@ public interface Holder<K, T> extends Supplier<T> {
      */
     T value();
     
+    boolean isPresent();
+    
     @Override
     default T get() {
         return value();

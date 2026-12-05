@@ -31,7 +31,7 @@ public interface IEventBus extends EventDispatcher {
      * @param object The listener object
      * @return If the subscription was successful
      */
-    boolean subscribe(Object object);
+    SubscribeResult subscribe(Object object);
     
     @Override
     default void addListener(Object listener) {

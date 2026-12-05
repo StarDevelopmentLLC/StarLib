@@ -62,7 +62,7 @@ public class ReflectionEventBus implements IEventBus {
     }
     
     @Override
-    public boolean subscribe(Object listener) {
+    public SubscribeResult subscribe(Object listener) {
         //Get info from full class information if present
         SubscribeEvent fullClassInfo = ReflectionHelper.getClassAnnotation(listener.getClass(), SubscribeEvent.class);
         EventPriority defaultPriority = fullClassInfo != null ? fullClassInfo.priority() : EventPriority.NORMAL;
@@ -97,7 +97,7 @@ public class ReflectionEventBus implements IEventBus {
             }
             
             if (!valid) {
-                return false;
+                return SubscribeResult.NOT_VALID_PARAMETER_TYPE;
             }
             
             method.setAccessible(true);
@@ -108,10 +108,14 @@ public class ReflectionEventBus implements IEventBus {
                     methodAnnotation != null ? methodAnnotation.ignoreCancelled() : defaultIgnoreCancelled
             );
             
-            return this.handlers.add(eventListener);
+            boolean add = this.handlers.add(eventListener);
+            if (add) {
+                return SubscribeResult.SUCCESS;
+            }
+            return SubscribeResult.NOT_ADDED_TO_HANDLERS;
         }
         
-        return false;
+        return SubscribeResult.NO_METHOD_FOUND;
     }
     
     @Override
